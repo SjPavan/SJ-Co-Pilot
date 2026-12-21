@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aurora" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SJ Co-Pilot</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <div class="shell" id="shell">
+    <!-- Top Chrome Controls -->
+    <header class="chrome-header">
+      <div class="nav-cluster">
+        <span class="brand-mark" title="SJ Co-Pilot" aria-hidden="true">
+          <span class="brand-pane left"></span>
+          <span class="brand-pane right"></span>
+        </span>
+        <button class="icon-btn" id="backBtn" disabled title="Back (Ctrl+[)" aria-label="Go back">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="forwardBtn" disabled title="Forward (Ctrl+])" aria-label="Go forward">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="reloadBtn" title="Reload" aria-label="Reload page">
+          <svg class="icon-reload" viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <svg class="icon-stop" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="homeBtn" title="Start Page" aria-label="Go to start page">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="action-cluster">
+        <button class="zoom-pill hidden" id="zoomResetPill" title="Click to reset zoom to 100%" aria-label="Reset page zoom">100%</button>
+        <button class="icon-btn" id="grabTabBtn" title="Open active Edge tab in sidebar" aria-label="Load current Edge tab">
+          <svg viewBox="0 0 24 24" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7a2 2 0 0 1 2-2h6l2 2h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" />
+            <polyline points="12 10 12 16" />
+            <polyline points="9.5 13.5 12 16 14.5 13.5" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="notesBtn" title="Quick Notes" aria-label="Toggle quick notes">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="historyBtn" title="History" aria-label="Toggle browsing history">
+          <svg viewBox="0 0 24 24" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5" />
+            <polyline points="12 7.5 12 12 15.2 13.8" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="Settings & Customization" aria-label="Open settings">
+          <svg viewBox="0 0 24 24" width="14.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Omnibox + Side-by-Side Clipboard Watcher Pill -->
+    <div class="omnibox-wrap">
+      <div class="url-watch-row">
+        <form class="omnibox" id="omniboxForm" autocomplete="off">
+        <button type="button" class="mode-badge active" id="modeBadgeBtn" title="Sidebar shield & quick controls" aria-label="Sidebar shield settings" aria-expanded="false">
+          <svg class="icon-shield" viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5l7.5 3.2v5.8c0 4.8-3.1 8.8-7.5 10-4.4-1.2-7.5-5.2-7.5-10V5.7L12 2.5z" />
+            <polyline points="9.2 12 11.2 14 15.2 10" />
+          </svg>
+          <svg class="icon-globe" viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4" ry="9" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+          </svg>
+        </button>
+
+        <input
+          type="text"
+          class="omnibox-input"
+          id="urlInput"
+          placeholder="Search or enter URL…"
+          spellcheck="false"
+          aria-label="Address or search bar"
+        />
+
+        <div class="omnibox-actions">
+          <button type="button" class="mini-btn hidden" id="bookmarkBtn" title="Bookmark this page" aria-label="Toggle bookmark">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.6 12 17.6 6.2 20.6 7.3 14.2 2.6 9.6 9.1 8.7 12 2.8" />
+            </svg>
+          </button>
+          <button type="button" class="mini-btn hidden" id="copyUrlBtn" title="Copy URL" aria-label="Copy URL">
+            <svg viewBox="0 0 24 24" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+          </button>
+          <button type="button" class="mini-btn hidden" id="openExtBtn" title="Open in full Edge tab" aria-label="Open in new tab">
+            <svg viewBox="0 0 24 24" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 3h7v7" />
+              <path d="M10 14L21 3" />
+              <path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" />
+            </svg>
+          </button>
+          <button type="button" class="mini-btn hidden" id="blockSiteBtn" title="Block this site" aria-label="Block current site in block list" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="5.6" y1="5.6" x2="18.4" y2="18.4" />
+            </svg>
+          </button>
+          <button type="button" class="mini-btn hidden" id="clearInputBtn" title="Clear" aria-label="Clear input">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+      </form>
+
+        <!-- Compact Clipboard Watcher Pill (side-by-side with URL bar to save vertical space) -->
+        <div class="watch-pill hidden" id="autoQueueBar" role="status" aria-live="polite">
+          <button type="button" class="watch-pill-main" id="watchPillToggleBtn" aria-expanded="false" title="Clipboard watcher & link queue">
+            <span class="queue-dot" id="queueStatusDot"></span>
+            <span class="watch-pill-label" id="queueStatusText">Watching</span>
+            <span class="watch-count hidden" id="watchQueueCount">0</span>
+          </button>
+          <button type="button" class="watch-pill-act" id="queuePauseBtn" title="Pause or resume clipboard watcher" aria-label="Pause or resume clipboard watcher">
+            <svg class="icon-pause" viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4.5" width="4.2" height="15" rx="1.2" />
+              <rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" />
+            </svg>
+            <svg class="icon-play" viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true">
+              <polygon points="7,4.5 19,12 7,19.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Queue & Copy/Paste Error Diagnostics Tray -->
+      <div class="queue-tray glass-popover hidden" id="queueTray" role="region" aria-label="Clipboard link queue and errors">
+        <div class="queue-tray-head">
+          <div class="queue-status-wrap">
+            <span class="queue-dot" id="trayStatusDot"></span>
+            <span class="queue-tray-text" id="trayStatusText">Watching clipboard for links</span>
+          </div>
+          <div class="queue-actions">
+            <button type="button" class="queue-btn hidden" id="queueSendNowBtn" title="Send first queued link now without waiting">Send</button>
+            <button type="button" class="queue-btn hidden" id="queueRetryBtn" title="Retry failed link or clipboard reader">Retry</button>
+            <button type="button" class="queue-btn danger hidden" id="queueClearBtn" title="Clear queued links">Clear</button>
+          </div>
+        </div>
+        <div class="queue-chips hidden" id="queueChips"></div>
+        <div class="queue-error-box hidden" id="queueErrorBox">
+          <div class="queue-error-head">
+            <span class="queue-error-title">Copy / Paste Errors (<span id="queueErrorCount">0</span>)</span>
+            <button type="button" class="text-btn danger" id="queueClearErrorsBtn">Clear log</button>
+          </div>
+          <div class="queue-error-list" id="queueErrorList"></div>
+        </div>
+      </div>
+
+      <!-- Autocomplete Dropdown -->
+      <div class="autocomplete glass-popover hidden" id="autocomplete" role="listbox"></div>
+
+      <!-- Shield Quick Popover -->
+      <div class="popover glass-popover hidden" id="modePopover" role="dialog" aria-label="Shield and quick controls">
+        <div class="popover-section">
+          <div class="popover-row">
+            <div>
+              <div class="popover-title" id="modePopoverTitle">Frame Unblock Active</div>
+              <div class="popover-desc" id="modePopoverDesc">Removes X-Frame-Options &amp; CSP headers on sidebar frames only.</div>
+            </div>
+            <label class="switch" aria-label="Toggle frame unblock">
+              <input type="checkbox" id="unblockTogglePop" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="rule-pill">
+            <span class="status-dot" id="ruleStatusDot"></span>
+            <span id="ruleStatusText">Checking rule status…</span>
+          </div>
+        </div>
+
+        <div class="popover-divider"></div>
+
+        <div class="popover-section">
+          <div class="popover-row">
+            <div>
+              <div class="popover-title">Block Icon</div>
+              <div class="popover-desc">On/off switch for the quick block toggle in the address bar.</div>
+            </div>
+            <label class="switch" aria-label="Toggle quick block icon">
+              <input type="checkbox" id="blockIconPopToggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="popover-divider"></div>
+
+        <div class="popover-section">
+          <div class="popover-row center">
+            <span class="popover-label" style="margin:0">Quick Zoom</span>
+            <div class="inline-zoom">
+              <button type="button" class="step-btn" id="popZoomOutBtn" aria-label="Zoom out">−</button>
+              <span class="zoom-readout" id="popZoomVal">100%</span>
+              <button type="button" class="step-btn" id="popZoomInBtn" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="popover-divider"></div>
+
+        <div class="popover-section pop-foot-row">
+          <span class="muted-xs" id="popBlockHint">Need more controls?</span>
+          <button type="button" class="text-btn" id="openSettingsFromPopBtn">Open Settings →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Favorites Strip -->
+    <div class="fav-strip" id="favStrip" aria-label="Pinned bookmarks">
+      <div class="fav-scroll" id="favScroll"></div>
+      <button type="button" class="fav-add-btn" id="favAddBtn" title="Add bookmark" aria-label="Add bookmark">
+        <svg viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Main Viewport -->
+    <main class="viewport" id="viewport">
+      <!-- Start Page -->
+      <section class="start-page" id="startPage" aria-label="Start Page">
+        <div class="start-inner">
+          <div class="start-hero">
+            <div class="start-eyebrow">
+              <span class="status-dot" id="startStatusDot"></span>
+              <span id="startStatusText">Sidebar unblock active</span>
+            </div>
+            <h1 class="start-title">Where to next?</h1>
+            <p class="start-sub">Browse any website natively beside your Microsoft Edge tabs.</p>
+
+            <form class="start-search" id="startSearchForm" autocomplete="off">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="16.5" y1="16.5" x2="21" y2="21" />
+              </svg>
+              <input type="text" id="startSearchInput" placeholder="Enter URL or search…" />
+              <button type="submit">Go</button>
+            </form>
+
+            <button type="button" class="grab-card" id="startGrabTabBtn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7a2 2 0 0 1 2-2h6l2 2h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" />
+                <polyline points="12 10 12 16" />
+                <polyline points="9.5 13.5 12 16 14.5 13.5" />
+              </svg>
+              <span>Open current Edge tab in sidebar</span>
+            </button>
+          </div>
+
+          <div class="start-section">
+            <div class="section-head">
+              <span>Quick Launch</span>
+              <div class="section-head-actions">
+                <button type="button" class="text-btn muted" id="startManageBookmarksBtn">Manage</button>
+                <button type="button" class="text-btn" id="startAddBookmarkBtn">+ Add</button>
+              </div>
+            </div>
+            <div class="bookmarks-grid" id="bookmarksGrid"></div>
+          </div>
+
+          <div class="start-section">
+            <div class="section-head">
+              <span>Recent History</span>
+              <button type="button" class="text-btn" id="startViewAllHistoryBtn">View all</button>
+            </div>
+            <div class="recent-list" id="recentList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scaled Iframe Stage -->
+      <div class="frame-stage hidden" id="frameStage">
+        <iframe
+          id="browserFrame"
+          class="browser-frame"
+          title="SJ Co-Pilot web view"
+          allow="clipboard-read; clipboard-write; fullscreen; microphone; camera; autoplay; encrypted-media; picture-in-picture"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div class="loading-overlay hidden" id="loadingOverlay" aria-live="polite">
+        <div class="loading-card">
+          <div class="spinner"></div>
+          <div class="loading-meta">
+            <div class="loading-domain" id="loadingDomain">Loading…</div>
+            <div class="loading-sub" id="loadingSub">Opening in sidebar…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Notes Drawer -->
+      <section class="drawer hidden" id="notesDrawer" aria-label="Quick notes">
+        <div class="drawer-head">
+          <h3>Quick Notes</h3>
+          <div class="drawer-head-actions">
+            <button type="button" class="text-btn" id="copyNotesBtn">Copy</button>
+            <button type="button" class="text-btn danger" id="clearNotesBtn">Clear</button>
+            <button type="button" class="icon-btn sm" id="closeNotesBtn" aria-label="Close notes">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="18" y1="6" x2="6" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="notes-body">
+          <textarea id="notesTextarea" class="notes-textarea" placeholder="Jot down prompts, links, or snippets while browsing in the sidebar…"></textarea>
+        </div>
+        <div class="notes-foot">
+          <span id="notesCount">0 chars</span>
+          <span id="notesStatus">Auto-saved</span>
+        </div>
+      </section>
+
+      <!-- History Drawer -->
+      <section class="drawer hidden" id="historyDrawer" aria-label="Browsing history">
+        <div class="drawer-head">
+          <h3>History</h3>
+          <div class="drawer-head-actions">
+            <button type="button" class="text-btn danger" id="clearHistoryBtn">Clear all</button>
+            <button type="button" class="icon-btn sm" id="closeHistoryBtn" aria-label="Close history">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="18" y1="6" x2="6" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="drawer-search-wrap">
+          <input type="search" id="historyFilterInput" class="drawer-search" placeholder="Filter visited pages…" aria-label="Filter history" />
+        </div>
+        <div class="drawer-body" id="historyListContainer"></div>
+      </section>
+
+      <!-- Settings & Customization Drawer -->
+      <section class="drawer hidden" id="settingsDrawer" aria-label="Settings and customization">
+        <div class="drawer-head">
+          <h3>Settings</h3>
+          <div class="drawer-head-actions">
+            <span class="version-badge">v1.7.1</span>
+            <button type="button" class="icon-btn sm" id="closeSettingsBtn" aria-label="Close settings">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="18" y1="6" x2="6" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-body" id="settingsBody">
+          <!-- Appearance -->
+          <div class="s-card">
+            <div class="s-card-title">Appearance</div>
+
+            <div class="s-field">
+              <span class="s-label">Theme Mode</span>
+              <div class="seg-group cols-3" id="colorModeGroup">
+                <button type="button" class="seg-btn active" data-mode="dark">Dark</button>
+                <button type="button" class="seg-btn" data-mode="light">Light</button>
+                <button type="button" class="seg-btn" data-mode="auto">Auto</button>
+              </div>
+            </div>
+
+            <div class="s-row">
+              <span class="s-label">Glass Accent Tint</span>
+              <div class="theme-dots" role="group" aria-label="Glass accent tint">
+                <button type="button" class="theme-dot aurora active" data-theme-pick="aurora" title="Aurora" aria-label="Aurora"></button>
+                <button type="button" class="theme-dot slate" data-theme-pick="slate" title="Slate" aria-label="Slate"></button>
+                <button type="button" class="theme-dot dusk" data-theme-pick="dusk" title="Dusk" aria-label="Dusk"></button>
+              </div>
+            </div>
+
+            <div class="s-row">
+              <div>
+                <div class="s-row-title">Show Favorites Bar</div>
+                <div class="s-row-desc">Pinned bookmark strip under the URL bar</div>
+              </div>
+              <label class="switch" aria-label="Toggle favorites bar">
+                <input type="checkbox" id="showFavStripToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="s-row">
+              <div>
+                <div class="s-row-title">Compact Header</div>
+                <div class="s-row-desc">Tighter spacing for extra webpage height</div>
+              </div>
+              <label class="switch" aria-label="Toggle compact mode">
+                <input type="checkbox" id="compactModeToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Page Size & View -->
+          <div class="s-card">
+            <div class="s-card-title">Page Size &amp; View</div>
+
+            <div class="s-field">
+              <div class="s-row" style="margin-bottom:2px">
+                <span class="s-label">Page Zoom</span>
+                <span class="zoom-badge-val" id="settingsZoomVal">100%</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" id="zoomOutBtn" aria-label="Decrease page zoom">−</button>
+                <input type="range" id="zoomSlider" class="range-slider" min="50" max="150" step="5" value="100" aria-label="Page zoom percentage" />
+                <button type="button" class="step-btn" id="zoomInBtn" aria-label="Increase page zoom">+</button>
+              </div>
+              <div class="preset-row" id="zoomPresets">
+                <button type="button" class="preset-chip" data-zoom="75">75%</button>
+                <button type="button" class="preset-chip" data-zoom="90">90%</button>
+                <button type="button" class="preset-chip active" data-zoom="100">100%</button>
+                <button type="button" class="preset-chip" data-zoom="115">115%</button>
+                <button type="button" class="preset-chip" data-zoom="125">125%</button>
+              </div>
+            </div>
+
+            <div class="s-field">
+              <span class="s-label">Site Layout (User-Agent)</span>
+              <div class="seg-group cols-3" id="uaModeGroup">
+                <button type="button" class="seg-btn active" data-ua="auto">Auto</button>
+                <button type="button" class="seg-btn" data-ua="mobile">Mobile</button>
+                <button type="button" class="seg-btn" data-ua="desktop">Desktop</button>
+              </div>
+              <div class="s-hint">Mobile forces compact phone layouts on sites like X, YouTube &amp; Reddit inside the sidebar only.</div>
+            </div>
+          </div>
+
+          <!-- Smart Paste & Search -->
+          <div class="s-card">
+            <div class="s-card-title">Smart Paste &amp; Search</div>
+
+            <div class="s-row">
+              <div>
+                <div class="s-row-title">Paste &amp; Go (Search Bar)</div>
+                <div class="s-row-desc">Auto-press Enter when pasting a URL or query in the address/search bar</div>
+              </div>
+              <label class="switch" aria-label="Toggle paste and go in search bar">
+                <input type="checkbox" id="pasteAutoGoToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="s-row">
+              <div>
+                <div class="s-row-title">Paste Link &amp; Send (AI Chat) <span class="inline-pill">URLs only</span></div>
+                <div class="s-row-desc">Auto-press Enter / Send in AI chat boxes inside sidebar only when pasting a URL link. Plain text never auto-sends.</div>
+              </div>
+              <label class="switch" aria-label="Toggle paste link and send in AI chat bars">
+                <input type="checkbox" id="pasteAutoGoChatToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="s-row">
+              <div>
+                <div class="s-row-title">Auto-Detect Copied Links <span class="inline-pill emerald">Queue</span></div>
+                <div class="s-row-desc">Watches clipboard while SJ Co-Pilot is open, queues newly copied URLs, pastes them in the AI chat bar &amp; presses Enter. Plain text is ignored.</div>
+              </div>
+              <label class="switch" aria-label="Toggle auto-detect copied links">
+                <input type="checkbox" id="autoWatchClipboardToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="s-row">
+              <div>
+                <div class="s-row-title">Wait While AI Is Busy / Loading</div>
+                <div class="s-row-desc">Waits until AI finishes generating, loading, or checking other companies before sending the next link.</div>
+              </div>
+              <label class="switch" aria-label="Wait while AI is busy or loading">
+                <input type="checkbox" id="autoWaitAiReadyToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="s-row">
+              <div>
+                <div class="s-row-title">Send Each Copied Link Only Once <span class="inline-pill">No dupes</span></div>
+                <div class="s-row-desc">Remembers every link this feature sends automatically. Copying the same link again later is skipped instead of re-sent.</div>
+              </div>
+              <label class="switch" aria-label="Send each copied link only once">
+                <input type="checkbox" id="sendOnceOnlyToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="s-row">
+              <div>
+                <div class="s-row-title">Copy / Paste Diagnostics</div>
+                <div class="s-row-desc" id="diagStatusDesc">Healthy — no errors logged</div>
+              </div>
+              <button type="button" class="chip-action" id="diagOpenBtn">Open log</button>
+            </div>
+
+            <div class="s-field">
+              <span class="s-label">Default Search Engine</span>
+              <div class="seg-group cols-4" id="searchEngineGroup">
+                <button type="button" class="seg-btn active" data-engine="bing">Bing</button>
+                <button type="button" class="seg-btn" data-engine="google">Google</button>
+                <button type="button" class="seg-btn" data-engine="duckduckgo">DDG</button>
+                <button type="button" class="seg-btn" data-engine="wikipedia">Wiki</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paste & Copy Block List -->
+          <div class="s-card" id="blockListCard">
+            <div class="s-card-head">
+              <span class="s-card-title" style="margin:0">Paste Block List (<span id="blockCountLabel">0</span>)</span>
+              <button type="button" class="text-btn" id="blockCurrentSiteBtn">+ Block current</button>
+            </div>
+
+            <div class="s-row">
+              <div>
+                <div class="s-row-title">Quick Block Icon <span class="inline-pill">Address bar</span></div>
+                <div class="s-row-desc">Show a one-click block toggle in the address bar — click to send the current domain to the block list, click again to unblock.</div>
+              </div>
+              <label class="switch" aria-label="Toggle quick block icon">
+                <input type="checkbox" id="showBlockBtnToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="s-field">
+              <span class="s-label">When Blocked Site or Word Matches</span>
+              <div class="seg-group cols-2" id="pasteBlockActionGroup">
+                <button type="button" class="seg-btn active" data-block-action="skip">Skip Auto-Enter</button>
+                <button type="button" class="seg-btn" data-block-action="block">Block Paste</button>
+              </div>
+              <div class="s-hint" id="pasteBlockActionHint">Paste still works, but won't auto-submit links in AI chat or auto-go in search bar.</div>
+            </div>
+
+            <div class="s-row">
+              <div>
+                <div class="s-row-title">Also Block Copy / Cut</div>
+                <div class="s-row-desc">Prevent copying text on blocked sites inside sidebar</div>
+              </div>
+              <label class="switch" aria-label="Also block copy and cut on blocked sites">
+                <input type="checkbox" id="blockCopyToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="s-field">
+              <div class="s-row" style="margin-bottom:0">
+                <span class="s-label">Blocked Sites / Domains</span>
+                <button type="button" class="text-btn danger" id="clearBlockSitesBtn">Clear</button>
+              </div>
+              <div class="add-row">
+                <input type="text" id="blockSiteInput" class="s-input" placeholder="e.g. chatgpt.com or claude.ai" aria-label="Add blocked domain" />
+                <button type="button" class="add-btn" id="addBlockSiteBtn">Add</button>
+              </div>
+              <div class="quick-block-row" id="quickBlockAiRow">
+                <button type="button" class="mini-pill" data-block-preset="chatgpt.com">+ chatgpt.com</button>
+                <button type="button" class="mini-pill" data-block-preset="claude.ai">+ claude.ai</button>
+                <button type="button" class="mini-pill" data-block-preset="gemini.google.com">+ gemini</button>
+                <button type="button" class="mini-pill" data-block-preset="copilot.microsoft.com">+ copilot</button>
+                <button type="button" class="mini-pill" data-block-preset="perplexity.ai">+ perplexity</button>
+              </div>
+              <div class="tag-list" id="blockSitesList"></div>
+            </div>
+
+            <div class="s-field">
+              <div class="s-row" style="margin-bottom:0">
+                <span class="s-label">Blocked Words / Patterns</span>
+                <button type="button" class="text-btn danger" id="clearBlockKeywordsBtn">Clear</button>
+              </div>
+              <div class="add-row">
+                <input type="text" id="blockKeywordInput" class="s-input" placeholder="e.g. password, sk-, otp" aria-label="Add blocked keyword" />
+                <button type="button" class="add-btn" id="addBlockKeywordBtn">Add</button>
+              </div>
+              <div class="tag-list" id="blockKeywordsList"></div>
+            </div>
+          </div>
+
+          <!-- Startup & Unblocking -->
+          <div class="s-card">
+            <div class="s-card-title">Startup &amp; Access</div>
+
+            <div class="s-row">
+              <div>
+                <div class="s-row-title">Frame Unblock</div>
+                <div class="s-row-desc">Strip X-Frame-Options &amp; CSP headers inside sidebar frames only</div>
+              </div>
+              <label class="switch" aria-label="Toggle frame unblock">
+                <input type="checkbox" id="unblockToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="s-field">
+              <span class="s-label">When Sidebar Opens</span>
+              <div class="seg-group cols-3" id="startupModeGroup">
+                <button type="button" class="seg-btn active" data-startup="home">Start Page</button>
+                <button type="button" class="seg-btn" data-startup="last">Last Site</button>
+                <button type="button" class="seg-btn" data-startup="custom">Custom URL</button>
+              </div>
+              <input type="text" id="customHomeInput" class="s-input hidden" placeholder="https://chatgpt.com" aria-label="Custom home URL" />
+            </div>
+          </div>
+
+          <!-- Manage Bookmarks -->
+          <div class="s-card" id="manageBookmarksCard">
+            <div class="s-card-head">
+              <span class="s-card-title" style="margin:0">Bookmarks (<span id="bmCountLabel">0</span>)</span>
+              <button type="button" class="text-btn" id="settingsAddBmBtn">+ Add</button>
+            </div>
+
+            <div class="bm-manager-list" id="bmManagerList"></div>
+
+            <div class="bm-manager-actions">
+              <button type="button" class="chip-action" id="exportBmBtn">Export JSON</button>
+              <button type="button" class="chip-action" id="importBmBtn">Import JSON</button>
+              <button type="button" class="chip-action" id="restoreBmBtn">Restore Defaults</button>
+              <button type="button" class="chip-action danger" id="removeAllBmBtn">Remove All</button>
+              <input type="file" id="importBmFile" accept="application/json,.json" class="hidden" />
+            </div>
+          </div>
+
+          <!-- Data & Reset -->
+          <div class="s-card">
+            <div class="s-card-title">Data &amp; Reset</div>
+            <div class="data-btn-grid">
+              <button type="button" class="chip-action" id="settingsClearHistoryBtn">Clear History (<span id="histCountLabel">0</span>)</button>
+              <button type="button" class="chip-action" id="settingsClearNotesBtn">Clear Notes</button>
+              <button type="button" class="chip-action danger full" id="resetSettingsBtn">Reset All Settings to Defaults</button>
+            </div>
+            <div class="shortcuts-mini">
+              <span><kbd>Alt+Shift+P</kbd> Toggle</span>
+              <span><kbd>Ctrl+K</kbd> URL</span>
+              <span><kbd>Ctrl +/-/0</kbd> Zoom</span>
+              <span><kbd>Alt+P</kbd> Unblock</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bookmark Add / Edit Modal -->
+      <div class="modal-backdrop hidden" id="bookmarkModal" role="dialog" aria-modal="true" aria-labelledby="bookmarkModalTitle">
+        <form class="modal-card glass-popover" id="bookmarkForm">
+          <div class="modal-head">
+            <h3 id="bookmarkModalTitle">Add Bookmark</h3>
+            <button type="button" class="icon-btn sm" id="closeBookmarkModalBtn" aria-label="Close dialog">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="18" y1="6" x2="6" y2="18" />
+              </svg>
+            </button>
+          </div>
+          <label class="field">
+            <span>Name</span>
+            <input type="text" id="bmTitleInput" placeholder="GitHub" required maxlength="40" />
+          </label>
+          <label class="field">
+            <span>Website URL</span>
+            <input type="text" id="bmUrlInput" placeholder="https://github.com" required />
+          </label>
+          <div class="field">
+            <span>Accent tint</span>
+            <div class="color-row" id="bmColorRow"></div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="bmPinnedInput" checked />
+            <span>Pin to quick-launch strip</span>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="btn danger-ghost hidden" id="bmDeleteBtn">Remove</button>
+            <div class="modal-actions-right">
+              <button type="button" class="btn ghost" id="bmCancelBtn">Cancel</button>
+              <button type="submit" class="btn primary">Save</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
