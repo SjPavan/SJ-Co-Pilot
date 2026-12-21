@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">SJ Co-Pilot browser sidebar overview</title>
+  <desc id="desc">A diagram showing a Microsoft Edge browser with a web page and SJ Co-Pilot in a side panel, alongside browser tools and local privacy controls.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16152a"/>
+      <stop offset="1" stop-color="#202b46"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b7bff"/>
+      <stop offset="1" stop-color="#53d6c6"/>
+    </linearGradient>
+    <style>
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .muted { fill: #b7bfd4; }
+      .white { fill: #f7f8ff; }
+      .small { font-size: 15px; }
+      .label { font-size: 17px; font-weight: 650; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="438" rx="26" fill="url(#bg)" stroke="#4a4b70" stroke-width="2"/>
+  <text x="44" y="58" class="white" font-size="27" font-weight="750">Your workspace, with a co-pilot at your side</text>
+  <text x="44" y="86" class="muted" font-size="16">A native browser sidebar for AI chats, research, and everyday browsing</text>
+
+  <rect x="42" y="118" width="690" height="276" rx="16" fill="#111522" stroke="#535675" stroke-width="2"/>
+  <path d="M58 118h658a16 16 0 0 1 16 16v26H42v-26a16 16 0 0 1 16-16" fill="#292b43"/>
+  <circle cx="66" cy="140" r="5" fill="#ff7c91"/>
+  <circle cx="84" cy="140" r="5" fill="#ffd27b"/>
+  <circle cx="102" cy="140" r="5" fill="#67d9b2"/>
+  <rect x="127" y="130" width="358" height="20" rx="8" fill="#1b1f31"/>
+  <text x="143" y="145" fill="#929ab6" font-size="12">Main browser tab</text>
+  <rect x="58" y="176" width="402" height="197" rx="12" fill="#1b2032"/>
+  <rect x="82" y="199" width="142" height="12" rx="6" fill="#737e9d"/>
+  <rect x="82" y="226" width="328" height="9" rx="4" fill="#414b68"/>
+  <rect x="82" y="246" width="300" height="9" rx="4" fill="#414b68"/>
+  <rect x="82" y="266" width="315" height="9" rx="4" fill="#414b68"/>
+  <rect x="82" y="310" width="134" height="38" rx="10" fill="#303955"/>
+  <text x="100" y="334" fill="#dce2f4" font-size="13">Your current page</text>
+  <rect x="478" y="176" width="238" height="197" rx="12" fill="#171a2a" stroke="#7770b7"/>
+  <rect x="478" y="176" width="238" height="35" rx="12" fill="#252641"/>
+  <path d="M478 199h238v12H478z" fill="#252641"/>
+  <rect x="495" y="188" width="14" height="14" rx="4" fill="url(#accent)"/>
+  <text x="518" y="201" fill="#f3f1ff" font-size="13" font-weight="700">SJ Co-Pilot</text>
+  <circle cx="693" cy="194" r="2" fill="#b9bbd4"/>
+  <circle cx="699" cy="194" r="2" fill="#b9bbd4"/>
+  <circle cx="705" cy="194" r="2" fill="#b9bbd4"/>
+  <rect x="493" y="224" width="208" height="28" rx="8" fill="#22283b" stroke="#3c4561"/>
+  <text x="505" y="242" fill="#9ea8c3" font-size="11">Search or enter URL…</text>
+  <rect x="496" y="269" width="126" height="9" rx="4" fill="#666f91"/>
+  <rect x="496" y="288" width="190" height="8" rx="4" fill="#414b68"/>
+  <rect x="496" y="305" width="176" height="8" rx="4" fill="#414b68"/>
+  <rect x="496" y="333" width="204" height="25" rx="8" fill="#292e43" stroke="#474d69"/>
+  <text x="510" y="350" fill="#9ea8c3" font-size="11">AI chat or any website</text>
+
+  <text x="778" y="143" fill="#c6bcff" font-size="13" font-weight="750" letter-spacing="1.5">BUILT-IN TOOLS</text>
+  <g>
+    <rect x="778" y="160" width="378" height="51" rx="12" fill="#292b43"/>
+    <circle cx="803" cy="185" r="12" fill="#504679"/>
+    <text x="799" y="190" fill="#dfd5ff" font-size="15" font-weight="700">↗</text>
+    <text x="827" y="182" class="white label">Browse side-by-side</text>
+    <text x="827" y="201" class="muted small">Keep your main tab in view</text>
+  </g>
+  <g>
+    <rect x="778" y="222" width="378" height="51" rx="12" fill="#292b43"/>
+    <circle cx="803" cy="247" r="12" fill="#315c62"/>
+    <text x="798" y="252" fill="#b7f4e3" font-size="14" font-weight="700">↗</text>
+    <text x="827" y="244" class="white label">Move links into your AI flow</text>
+    <text x="827" y="263" class="muted small">Optional clipboard watcher and queue</text>
+  </g>
+  <g>
+    <rect x="778" y="284" width="378" height="51" rx="12" fill="#292b43"/>
+    <circle cx="803" cy="309" r="12" fill="#5b4860"/>
+    <text x="798" y="314" fill="#f1caed" font-size="14" font-weight="700">✎</text>
+    <text x="827" y="306" class="white label">Keep your browser essentials</text>
+    <text x="827" y="325" class="muted small">Bookmarks, notes, history, and controls</text>
+  </g>
+  <rect x="778" y="350" width="378" height="43" rx="12" fill="#173c39" stroke="#337e70"/>
+  <text x="797" y="369" fill="#b5f2df" font-size="13" font-weight="700">LOCAL BY DESIGN</text>
+  <text x="797" y="385" fill="#b7d9d2" font-size="12">Settings and browser data stay in local extension storage</text>
+</svg>
