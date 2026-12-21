@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Optional copied-link workflow</title>
+  <desc id="desc">When enabled, copied URLs are validated, checked against block and duplicate controls, queued while an AI is busy, then sent with retry available if sending fails.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17172a"/>
+      <stop offset="1" stop-color="#202b43"/>
+    </linearGradient>
+    <linearGradient id="good" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#83e0c2"/>
+      <stop offset="1" stop-color="#8bbcff"/>
+    </linearGradient>
+    <style>
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .heading { fill: #f7f8ff; font-size: 25px; font-weight: 750; }
+      .node-title { fill: #f7f8ff; font-size: 16px; font-weight: 700; }
+      .node-copy { fill: #b7bfd4; font-size: 13px; }
+      .step { fill: #c8bbff; font-size: 12px; font-weight: 750; letter-spacing: 1px; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#8b8cb5"/>
+    </marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#83e0c2"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1198" height="398" rx="24" fill="url(#bg)" stroke="#4a4b70" stroke-width="2"/>
+  <text x="38" y="49" class="heading">Copied link → AI chat</text>
+  <text x="38" y="75" fill="#b7bfd4" font-size="14">Opt-in flow · URLs only · queue waits while the AI is busy</text>
+
+  <g>
+    <rect x="36" y="118" width="166" height="112" rx="15" fill="#292b43" stroke="#64658b"/>
+    <text x="54" y="145" class="step">01 · INPUT</text>
+    <text x="54" y="173" class="node-title">Copy a link</text>
+    <text x="54" y="197" class="node-copy">From any app or tab</text>
+  </g>
+  <path d="M205 174h29" fill="none" stroke="#8b8cb5" stroke-width="2" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="241" y="118" width="181" height="112" rx="15" fill="#292b43" stroke="#64658b"/>
+    <text x="259" y="145" class="step">02 · FILTER</text>
+    <text x="259" y="173" class="node-title">Validate URL</text>
+    <text x="259" y="197" class="node-copy">Ignore plain text and files</text>
+  </g>
+  <path d="M425 174h29" fill="none" stroke="#8b8cb5" stroke-width="2" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="461" y="118" width="190" height="112" rx="15" fill="#292b43" stroke="#64658b"/>
+    <text x="479" y="145" class="step">03 · PROTECT</text>
+    <text x="479" y="173" class="node-title">Check controls</text>
+    <text x="479" y="197" class="node-copy">Block list · send-once dedupe</text>
+  </g>
+  <path d="M654 174h29" fill="none" stroke="#8b8cb5" stroke-width="2" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="690" y="118" width="176" height="112" rx="15" fill="#292b43" stroke="#64658b"/>
+    <text x="708" y="145" class="step">04 · WAIT</text>
+    <text x="708" y="173" class="node-title">Queue the link</text>
+    <text x="708" y="197" class="node-copy">Hold while AI is busy</text>
+  </g>
+  <path d="M869 174h29" fill="none" stroke="#8b8cb5" stroke-width="2" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="905" y="118" width="256" height="112" rx="15" fill="#173c39" stroke="#4b9d87"/>
+    <text x="923" y="145" fill="#a9edd5" class="step">05 · SEND</text>
+    <text x="923" y="173" class="node-title">Paste and verify</text>
+    <text x="923" y="197" class="node-copy">Send when chat is ready</text>
+  </g>
+
+  <path d="M1033 232v46H798v-42" fill="none" stroke="#83e0c2" stroke-width="2" marker-end="url(#greenArrow)"/>
+  <text x="844" y="300" fill="#a9edd5" font-size="13" font-weight="650">AI still busy? Keep waiting, then send</text>
+  <path d="M1033 232v42" fill="none" stroke="#d79bb9" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+  <rect x="905" y="286" width="256" height="52" rx="12" fill="#392b40" stroke="#885d79"/>
+  <text x="923" y="308" fill="#f2d5e7" font-size="13" font-weight="650">Error tray · retry or copy manually</text>
+  <text x="923" y="326" fill="#c6a9bc" font-size="11">Watcher is off by default; enable in Settings.</text>
+</svg>

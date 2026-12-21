@@ -1,16 +1,31 @@
-# SJ Co-Pilot — Microsoft Edge Sidebar Browser Extension (v1.7.1)
+# SJ Co-Pilot
 
-An Arc-inspired glass sidebar browser built for **Microsoft Edge's native Sidebar (`chrome.sidePanel`, Manifest V3)**. Also works in Google Chrome, Brave, Vivaldi, and Arc.
+**A browser inside your browser.** Keep an AI chat, reference page, or any website open in Microsoft Edge's native sidebar while you work in your main tab.
 
-Unlike a proxy web app, this extension runs natively inside Edge and uses scoped `declarativeNetRequest` session rules (`tabIds: [-1]`) to strip frame-blocking headers **only inside the sidebar panel** — so websites open with your real logins, cookies, video, and JavaScript while your regular Edge tabs stay completely protected.
+![SJ Co-Pilot overview: Edge with a native sidebar and browser tools](assets/readme/overview.svg)
 
-## How to Install / Update in Microsoft Edge
+SJ Co-Pilot is a Manifest V3 extension that renders websites in the browser's own sidebar—not a proxy. Sidebar-only network rules can remove frame-blocking headers so more sites can load; regular browser tabs are not targeted by those rules. Some websites may still restrict embedded views or third-party cookies.
 
-1. **Extract** `sj-copilot-edge-extension.zip` to a permanent folder.
-2. Open Microsoft Edge and go to **`edge://extensions`**.
-3. Turn **ON** **Developer mode** (left sidebar).
-4. Click **Load unpacked** and select the extracted **`pane-edge-extension`** folder (containing `manifest.json`). *(If updating from an earlier version, replace the old folder's files and click **Reload** — all bookmarks, notes, history, and settings stay intact.)*
-5. Pin **SJ Co-Pilot** from the Extensions toolbar menu, then click the icon or press **`Alt + Shift + P`**.
+**Version:** 1.7.1 · **Browser:** Microsoft Edge · **Manifest:** V3
+
+[Install](#install-or-update) · [How it works](#how-it-works) · [Features](#whats-included) · [Keyboard shortcuts](#keyboard-shortcuts) · [Privacy](#notes)
+
+## Install or Update
+
+1. Download the repository using **Code → Download ZIP**, then extract it to a permanent folder.
+2. In Microsoft Edge, open **`edge://extensions`** and turn on **Developer mode**.
+3. Select **Load unpacked** and choose the extracted **`SJ-Co-Pilot-main`** folder—the one containing `manifest.json`.
+4. Pin **SJ Co-Pilot** from the Extensions menu, then open it from the toolbar or press **`Alt + Shift + P`**.
+
+To update, replace the files in the loaded folder and select **Reload** on the extension card. Your locally stored bookmarks, notes, history, and settings are preserved.
+
+## How it works
+
+Use the sidebar as a compact browser for AI chats and other sites. When the optional **Auto-Detect Copied Links** setting is enabled, copied URLs can be queued and sent to an AI chat after its current response finishes. Plain text is ignored; the block list and duplicate-send setting still apply.
+
+![Copied-link workflow: detect and validate URLs, apply controls, queue, send, and retry errors](assets/readme/link-workflow.svg)
+
+The clipboard watcher is **off by default**. When enabled, it uses an extension offscreen document while the sidebar is open; it does not take focus from your current tab.
 
 ## What's New in v1.7.1
 - **Block Icon on/off button** — New **"Block Icon"** switch inside the shield popover (click the shield badge left of the URL bar). One click turns the quick block toggle in the address bar ON/OFF (`Block icon: ON/OFF` toast). Fully synced with **Settings → Paste Block List → Quick Block Icon** — flip either switch and the other follows.
